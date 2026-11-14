@@ -4,8 +4,8 @@ spring:
 
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/razorpayDB}
-    username: ${DB_USER:postgres}
-    password: ${DB_PASS:Ganesh@02022003}
+    username: ${DB_USER:}
+    password: ${DB_PASS:}
 
   jpa:
     hibernate:
