@@ -36,6 +36,7 @@ public class APIKey {
     private Environment enviroment;
 
     @Column(nullable = false)
+    @Builder.Default
     private boolean enabled = true;
 
 

@@ -8,5 +8,5 @@ import lombok.Getter;
 public class ResourceNotFoundException extends RuntimeException{
 
     private String resourceName;
-    private String identifierName;
+    private Object identifierName;
 }
