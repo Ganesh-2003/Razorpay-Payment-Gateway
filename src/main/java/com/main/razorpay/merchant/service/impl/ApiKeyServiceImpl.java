@@ -7,6 +7,7 @@ import com.main.razorpay.merchant.dto.response.ApiKeyCreateResponse;
 import com.main.razorpay.merchant.dto.response.ApiKeyResponse;
 import com.main.razorpay.merchant.entity.Merchant;
 import com.main.razorpay.merchant.entity.APIKey;
+import com.main.razorpay.merchant.mapper.ApiKeyMapper;
 import com.main.razorpay.merchant.repository.ApiKeyRepository;
 import com.main.razorpay.merchant.repository.MerchantRepository;
 import com.main.razorpay.merchant.service.ApiKeyService;
@@ -27,6 +28,7 @@ public class ApiKeyServiceImpl implements ApiKeyService {
 
     private final MerchantRepository merchantRepository;
     private final ApiKeyRepository apiKeyRepository;
+    private final ApiKeyMapper apiKeyMapper;
 
     @Override
     @Transactional
@@ -48,20 +50,13 @@ public class ApiKeyServiceImpl implements ApiKeyService {
 
         return new ApiKeyCreateResponse(apiKey.getId(), keyId, rawSecret, request.environment());
 
+        //return apiKeyMapper.toApiKeyCreateResponse(apiKey);
+
     }
 
     @Override
     public List<ApiKeyResponse> listByMerchant_Id(UUID merchantId) {
-        return apiKeyRepository.findByMerchant_Id(merchantId).stream()
-                .map(apiKey -> new ApiKeyResponse(
-                        apiKey.getId(),
-                        apiKey.getKeyId(),
-                        apiKey.getEnviroment(),
-                        apiKey.isEnabled(),
-                        apiKey.getLastUsedAt(),
-                        apiKey.getCreatedAt()
-                ))
-                .toList();
+        return apiKeyMapper.toResponseList(apiKeyRepository.findByMerchant_Id(merchantId));
     }
 
     @Override
@@ -81,6 +76,10 @@ public class ApiKeyServiceImpl implements ApiKeyService {
         APIKey apikey = apiKeyRepository.findById(keyId)
                 .filter(k->k.getMerchant().getId().equals(merchantId))
                 .orElseThrow(()-> new ResourceNotFoundException("apiKey", keyId));
+
+        if(!apikey.isEnabled()) {
+            throw new RuntimeException("Cannot rotate a disabled API key");
+        }
 
         String newRawSecret = RandomizerUtil.randomBase64(40);
         apikey.setPreviousKeySecretHash(apikey.getKeySecretHash());
