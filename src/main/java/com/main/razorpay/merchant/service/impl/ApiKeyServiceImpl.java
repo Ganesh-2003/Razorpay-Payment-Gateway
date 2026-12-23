@@ -43,7 +43,7 @@ public class ApiKeyServiceImpl implements ApiKeyService {
                 .merchant(merchant)
                 .keyId(keyId)
                 .keySecretHash(rawSecret)
-                .enviroment(request.environment())
+                .environment(request.environment())
                 .build();
 
         apiKey = apiKeyRepository.save(apiKey);
@@ -88,7 +88,7 @@ public class ApiKeyServiceImpl implements ApiKeyService {
         apikey.setGracePeriodExpiresAt(LocalDateTime.now().plusHours(24));
         apikey = apiKeyRepository.save(apikey);
 
-        return new ApiKeyCreateResponse(apikey.getId(), apikey.getKeyId(), newRawSecret, apikey.getEnviroment());
+        return new ApiKeyCreateResponse(apikey.getId(), apikey.getKeyId(), newRawSecret, apikey.getEnvironment());
     }
 
 }

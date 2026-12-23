@@ -1,10 +1,12 @@
 package com.main.razorpay.merchant.entity;
+import com.main.razorpay.common.entity.BaseEntity;
 import com.main.razorpay.common.enums.Environment;
 
 
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
@@ -18,7 +20,7 @@ import java.util.UUID;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class APIKey {
+public class APIKey extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
@@ -39,7 +41,7 @@ public class APIKey {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 10)
-    private Environment enviroment;
+    private Environment environment;
 
     @Column(nullable = false)
     @Builder.Default
@@ -53,4 +55,7 @@ public class APIKey {
     @CreationTimestamp
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
+
+    @UpdateTimestamp
+    private LocalDateTime updatedAt;
 }
